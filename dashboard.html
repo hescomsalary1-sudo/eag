@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HESCOM Employee Portal - Login</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md glass-card rounded-2xl shadow-2xl overflow-hidden border border-blue-500/20">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-800 p-6 text-center text-white relative">
+            <div class="absolute top-4 left-4 bg-white/10 p-2 rounded-full">
+                <i class="fa-solid fa-bolt text-yellow-400 text-xl"></i>
+            </div>
+            <h1 class="text-xl font-bold tracking-wide">HUBLI ELECTRICITY SUPPLY COMPANY LTD.</h1>
+            <p class="text-xs text-blue-200 mt-1 uppercase tracking-wider">HESCOM Employee & Admin Portal</p>
+        </div>
+
+        <!-- Login Form Body -->
+        <div class="p-8">
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-6">
+                
+                <!-- Admin Role Selection -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Select Admin Role</label>
+                    <select id="adminRole" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition text-sm bg-gray-50">
+                        <option value="" disabled selected>-- Select Admin Profile --</option>
+                        <option value="admin1">Admin 1: Zone & Operations (MPIN: 1111)</option>
+                        <option value="admin2">Admin 2: Billing & Revenue (MPIN: 2222)</option>
+                        <option value="admin3">Admin 3: HR & Personnel (MPIN: 3333)</option>
+                        <option value="admin4">Admin 4: Consumer Grievances (MPIN: 4444)</option>
+                        <option value="admin5">Admin 5: Super Administrator (MPIN: 5555)</option>
+                    </select>
+                </div>
+
+                <!-- MPIN Input -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Enter 4-Digit MPIN</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="mpin" maxlength="4" pattern="[0-9]{4}" required placeholder="••••" 
+                            class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition text-center tracking-widest text-xl font-bold bg-gray-50">
+                    </div>
+                    <p id="errorMsg" class="text-red-500 text-xs mt-2 hidden text-center font-medium">Invalid MPIN. Please try again (e.g., Admin 1 uses 1111).</p>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-3 rounded-xl shadow-lg hover:from-blue-700 hover:to-indigo-700 transition duration-300 transform active:scale-95 flex items-center justify-center space-x-2">
+                    <span>Secure Login</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="bg-gray-50 px-6 py-4 border-t border-gray-100 text-center">
+            <p class="text-xs text-gray-500">&copy; 2026 HESCOM IT Cell. Authorized Personnel Only.</p>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const role = document.getElementById('adminRole').value;
+            const mpin = document.getElementById('mpin').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            // Dummy validation mapping role to its specific 4-digit MPIN
+            const validPins = {
+                'admin1': '1111',
+                'admin2': '2222',
+                'admin3': '3333',
+                'admin4': '4444',
+                'admin5': '5555'
+            };
+
+            if (validPins[role] && validPins[role] === mpin) {
+                // Save session state
+                localStorage.setItem('hescom_logged_in', 'true');
+                localStorage.setItem('hescom_active_admin', role);
+                // Redirect to home.html
+                window.location.href = 'home.html';
+            } else {
+                errorMsg.classList.remove('hidden');
+                document.getElementById('mpin').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
