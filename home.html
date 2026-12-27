@@ -1822,15 +1822,15 @@
         </div>
     </div>
 
-    <!-- MODAL: HEAD ACCOUNT CODES CONFIGURATION -->
+    <!-- MODAL: HEAD ACCOUNT CODES CONFIGURATION (PERMANENT & READ-ONLY) -->
     <div id="headCodesModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <div class="p-6 bg-slate-900 text-white flex justify-between items-center">
                 <div>
                     <h3 class="font-extrabold text-base flex items-center gap-2">
-                        <i class="fa-solid fa-hashtag text-amber-400"></i> Salary &amp; Deduction Head Account Codes
+                        <i class="fa-solid fa-lock text-amber-400"></i> Salary &amp; Deduction Head Account Codes (Permanent)
                     </h3>
-                    <p class="text-xs text-slate-400">Saved permanently in browser storage &amp; embedded in Abstract of Salary (e.g., BASIC-74.1197, DP-74.1196)</p>
+                    <p class="text-xs text-slate-400">Permanent hard-coded Head Codes embedded in Abstract of Salary &amp; JV Module — Read-Only</p>
                 </div>
                 <button type="button" onclick="closeHeadCodesModal()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -1838,153 +1838,173 @@
             <div class="p-6 space-y-6 overflow-y-auto flex-1 bg-slate-50 text-xs">
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                     <div class="text-amber-950 font-semibold">
-                        <i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i>
-                        Codes are saved permanently across sessions and will not prompt again when reopening, while remaining editable anytime.
+                        <i class="fa-solid fa-shield-halved text-amber-600 mr-1.5"></i>
+                        These Head Codes are permanently specified in the application code for each item and cannot be edited.
                     </div>
-                    <button type="button" onclick="resetHeadCodesToDefaults()" class="px-3.5 py-2 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-xl font-bold transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate-left"></i> <span>Reset Defaults</span>
-                    </button>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-black bg-slate-900 text-amber-400 uppercase tracking-wider">
+                        <i class="fa-solid fa-lock mr-1"></i> Read-Only
+                    </span>
                 </div>
 
-                <div class="space-y-3 bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
-                    <h4 class="font-black text-blue-950 uppercase tracking-wider text-xs border-b border-blue-100 pb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-coins text-blue-600"></i> <span>Earnings Keys Account Codes (15 Heads)</span>
-                    </h4>
-                    <div id="earningCodesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+                <!-- Bifurcation Summary Cards (501 / 601 / 701 / 801) -->
+                <div id="hcBifurcationSummary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+                <!-- Scheme Switcher Tabs -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-2 rounded-2xl border border-slate-200">
+                    <button type="button" id="hcTab-501" onclick="switchHeadCodeScheme('501')" class="px-4 py-2 rounded-xl font-black text-xs transition bg-indigo-600 text-white shadow">501 - NDCPS</button>
+                    <button type="button" id="hcTab-601" onclick="switchHeadCodeScheme('601')" class="px-4 py-2 rounded-xl font-black text-xs bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">601 - OPS</button>
+                    <button type="button" id="hcTab-701" onclick="switchHeadCodeScheme('701')" class="px-4 py-2 rounded-xl font-black text-xs bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">701 - Code 701</button>
+                    <button type="button" id="hcTab-801" onclick="switchHeadCodeScheme('801')" class="px-4 py-2 rounded-xl font-black text-xs bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">801 - Code 801</button>
                 </div>
 
-                <div class="space-y-3 bg-white p-5 rounded-2xl border border-rose-200 shadow-sm">
-                    <h4 class="font-black text-rose-950 uppercase tracking-wider text-xs border-b border-rose-100 pb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-receipt text-rose-600"></i> <span>Deduction Keys Account Codes (18 Heads)</span>
-                    </h4>
-                    <div id="deductionCodesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-                </div>
+                <!-- Four Scheme Sections (Read-Only Display of 15 Earnings + 18 Deductions Each) -->
+                <div id="hcSectionsContainer" class="space-y-4"></div>
             </div>
 
             <div class="p-4 bg-white border-t border-slate-200 flex justify-end gap-3">
-                <button type="button" onclick="closeHeadCodesModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs transition">Cancel</button>
-                <button type="button" onclick="saveHeadCodesFromModal()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl font-black text-xs shadow-md transition flex items-center gap-2">
-                    <i class="fa-solid fa-floppy-disk"></i> <span>Save Codes Permanently</span>
-                </button>
+                <button type="button" onclick="closeHeadCodesModal()" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs transition">Close</button>
             </div>
         </div>
     </div>
-<!-- MODAL: JOURNAL VOUCHER (JV) MODULE -->
-    <div id="jvModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white w-full max-w-6xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] border border-slate-200">
-            <div class="p-6 bg-gradient-to-r from-slate-950 via-slate-900 to-violet-950 text-white flex justify-between items-center">
-                <div>
-                    <span class="text-[10px] bg-violet-400 text-slate-950 px-2.5 py-0.5 rounded-full font-black uppercase tracking-wider">Salary Accounting &amp; Adjustments</span>
-                    <h3 class="font-extrabold text-base mt-1 flex items-center gap-2">
-                        <i class="fa-solid fa-book-open text-violet-300"></i> Journal Voucher (JV) Module
-                    </h3>
-                    <p class="text-xs text-slate-300">Prepare, validate balanced Debit/Credit entries, print A4 Landscape vouchers, and export to Excel</p>
+
+    <!-- MODAL: JOURNAL VOUCHER (JV) MODULE -->
+    <div id="jvModal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-7xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[93vh] border border-slate-200">
+        <div class="px-6 py-5 bg-gradient-to-r from-slate-950 via-slate-900 to-violet-950 text-white flex justify-between items-center">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-black uppercase tracking-wider">HESCOM Accounting</span>
+                    <span class="text-[10px] bg-violet-500/30 text-violet-200 border border-violet-400/30 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">Double-Entry JV</span>
                 </div>
-                <button type="button" onclick="closeJVModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+                <h3 class="font-extrabold text-lg mt-1 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-amber-300"></i> Journal Voucher (JV) Module
+                </h3>
+                <p class="text-xs text-slate-300">O &amp; M Division, HESCOM, Sirsi — Scheme-aware auto-JV, balance validation, draft persistence, Excel &amp; A4 Print</p>
+            </div>
+            <button type="button" onclick="closeJVModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="p-5 space-y-4 overflow-y-auto flex-1 bg-slate-50 text-xs">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="bg-white p-3.5 rounded-2xl border border-blue-200/80 shadow-xs">
+                    <span class="text-[10px] font-extrabold text-blue-700 uppercase block">Total Debit</span>
+                    <span id="jvTotalDebit" class="text-base font-black text-blue-950">₹ 0</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-rose-200/80 shadow-xs">
+                    <span class="text-[10px] font-extrabold text-rose-700 uppercase block">Total Credit</span>
+                    <span id="jvTotalCredit" class="text-base font-black text-rose-950">₹ 0</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                    <span class="text-[10px] font-extrabold text-slate-500 uppercase block">Line Items</span>
+                    <span id="jvLineCount" class="text-base font-black text-slate-900">0 Lines</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                    <span class="text-[10px] font-extrabold text-slate-500 uppercase block">Voucher Status</span>
+                    <span id="jvBalanceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black bg-slate-100 text-slate-700 border border-slate-300 w-fit">Diff: ₹ 0</span>
+                </div>
             </div>
 
-            <div class="p-6 space-y-5 overflow-y-auto flex-1 bg-slate-50 text-xs">
-                <!-- JV Voucher Header Controls -->
-                <div class="glass-panel p-4 rounded-2xl border border-slate-200 bg-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
                     <div>
-                        <label for="jvVoucherNo" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">JV Voucher No</label>
-                        <input type="text" id="jvVoucherNo" placeholder="e.g. JV-2026/04-01" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-900 focus:ring-2 focus:ring-violet-600 focus:outline-none">
+                        <label for="jvVoucherNo" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">Voucher No</label>
+                        <input type="text" id="jvVoucherNo" placeholder="JV-2026/12-01" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-900 focus:ring-2 focus:ring-violet-600 focus:outline-none">
                     </div>
                     <div>
-                        <label for="jvVoucherDate" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">JV Date</label>
+                        <label for="jvVoucherDate" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">Voucher Date</label>
                         <input type="date" id="jvVoucherDate" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-900 focus:ring-2 focus:ring-violet-600 focus:outline-none">
                     </div>
                     <div>
-                        <label for="jvGroupFilter" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">Group / Subdiv Filter</label>
+                        <label for="jvSchemeSelect" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">Head Code Scheme</label>
+                        <select id="jvSchemeSelect" onchange="rebindJVCodesToScheme()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-900 focus:ring-2 focus:ring-violet-600 focus:outline-none">
+                            <option value="501">501 - NDCPS</option>
+                            <option value="601">601 - OPS</option>
+                            <option value="701">701 - Code 701</option>
+                            <option value="801">801 - Code 801</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jvGroupFilter" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">Group / Subdivision</label>
                         <select id="jvGroupFilter" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-900 focus:ring-2 focus:ring-violet-600 focus:outline-none">
-                            <option value="ALL">All Groups (Master Roster)</option>
+                            <option value="ALL">All Groups (Master)</option>
                             <option value="10">10 - Officers (EA-2)</option>
-                            <option value="11">11 - Yellapur Subdivision</option>
-                            <option value="12">12 - Mundgod Subdivision</option>
-                            <option value="13">13 - Siddapur Subdivision</option>
+                            <option value="11">11 - Yellapur Subdiv</option>
+                            <option value="12">12 - Mundgod Subdiv</option>
+                            <option value="13">13 - Siddapur Subdiv</option>
                             <option value="20">20 - Officers (EA-1)</option>
-                            <option value="21">21 - Sirsi Subdivision</option>
-                            <option value="22">22 - Sirsi Urban Section</option>
-                            <option value="23">23 - LTMR Subdivision</option>
+                            <option value="21">21 - Sirsi Subdiv</option>
+                            <option value="22">22 - Sirsi Urban</option>
+                            <option value="23">23 - LTMR Subdiv</option>
                             <option value="24">24 - Sirsi Store</option>
                             <option value="25">25 - Sirsi Division</option>
                         </select>
                     </div>
                     <div>
-                        <button type="button" onclick="autoPopulateJVFromSalaryData()" class="w-full py-2.5 px-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-extrabold transition flex items-center justify-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Auto-Fill Salary JV</span>
+                        <button type="button" onclick="autoPopulateJVFromSalaryData()" class="w-full py-2 px-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-extrabold transition flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Auto-Fill JV</span>
                         </button>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="addJVRow()" class="flex-1 py-2.5 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition flex items-center justify-center gap-1 shadow-sm">
-                            <i class="fa-solid fa-plus"></i> <span>Add Line</span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="addJVRow()" class="flex-1 py-2 px-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition flex items-center justify-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-plus"></i> <span>Add</span>
                         </button>
-                        <button type="button" onclick="clearJVRows()" class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl font-bold transition" title="Clear Lines">
+                        <button type="button" onclick="clearJVRows()" class="py-2 px-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl font-bold transition" title="Clear Lines">
                             <i class="fa-solid fa-eraser"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- JV Line Items Table -->
-                <div class="glass-panel rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                    <div class="p-4 border-b border-slate-200 flex flex-wrap justify-between items-center gap-3">
-                        <div>
-                            <h4 class="font-black text-slate-900 text-xs uppercase tracking-wider">Journal Voucher Entries (Debit &amp; Credit)</h4>
-                            <p class="text-[11px] text-slate-500">Select a Salary/Deduction Head (auto-fills saved Head Code) or enter custom Account Code &amp; Particulars</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span id="jvBalanceBadge" class="px-3 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700 border border-slate-300">Difference: ₹ 0</span>
-                            <button type="button" onclick="exportJVToExcel()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
-                                <i class="fa-solid fa-file-excel"></i> <span>Excel</span>
-                            </button>
-                            <button type="button" onclick="printJVSheet()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
-                                <i class="fa-solid fa-print"></i> <span>Print JV</span>
-                            </button>
-                        </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="saveJVDraft()" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-floppy-disk"></i> <span>Save Draft</span>
+                        </button>
+                        <button type="button" onclick="loadJVDraft()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-xl font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-folder-open"></i> <span>Load Draft</span>
+                        </button>
+                        <button type="button" onclick="autoBalanceJVDifference()" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 rounded-xl font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-scale-balanced"></i> <span>Auto-Balance Diff</span>
+                        </button>
                     </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="exportJVToExcel()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-file-excel"></i> <span>Excel</span>
+                        </button>
+                        <button type="button" onclick="printJVSheet()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-print"></i> <span>Print A4 JV</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-                    <div class="overflow-x-auto max-h-[340px]">
-                        <table class="w-full text-left border-collapse text-xs" id="jvEntriesTable">
-                            <thead class="bg-slate-900 text-slate-200 text-[11px] uppercase font-extrabold sticky top-0 z-10">
-                                <tr>
-                                    <th class="py-3 px-3 w-12">Sl.No</th>
-                                    <th class="py-3 px-3 w-48">Salary / Deduction Head</th>
-                                    <th class="py-3 px-3 w-32">Account Code</th>
-                                    <th class="py-3 px-3">Particulars / Narration</th>
-                                    <th class="py-3 px-3 w-32 text-right">Debit (₹)</th>
-                                    <th class="py-3 px-3 w-32 text-right">Credit (₹)</th>
-                                    <th class="py-3 px-3 w-14 text-center">Del</th>
-                                </tr>
-                            </thead>
-                            <tbody id="jvTableBody" class="divide-y divide-slate-200 text-slate-800"></tbody>
-                        </table>
-                    </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="overflow-x-auto max-h-[360px]">
+                    <table class="w-full text-left border-collapse text-xs" id="jvEntriesTable">
+                        <thead class="bg-slate-900 text-slate-200 text-[11px] uppercase font-extrabold sticky top-0 z-10">
+                            <tr>
+                                <th class="py-3 px-3 w-12">Sl</th>
+                                <th class="py-3 px-3 w-48">Salary / Deduction Head</th>
+                                <th class="py-3 px-3 w-28">Account Code</th>
+                                <th class="py-3 px-3">Particulars / Narration</th>
+                                <th class="py-3 px-3 w-32 text-right">Debit (₹)</th>
+                                <th class="py-3 px-3 w-32 text-right">Credit (₹)</th>
+                                <th class="py-3 px-3 w-12 text-center">Del</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jvTableBody" class="divide-y divide-slate-200 text-slate-800"></tbody>
+                    </table>
+                </div>
 
-                    <!-- Totals & Narration Footer -->
-                    <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                            <div class="md:col-span-2">
-                                <label for="jvNarration" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">Voucher Narration / Remarks</label>
-                                <input type="text" id="jvNarration" placeholder="Being journal voucher passed towards salary / recoveries adjustment for O & M Division, HESCOM, Sirsi..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-slate-900 focus:ring-2 focus:ring-violet-600 focus:outline-none">
-                            </div>
-                            <div class="grid grid-cols-2 gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
-                                <div>
-                                    <span class="text-[10px] font-extrabold text-blue-700 uppercase block">Total Debit</span>
-                                    <span id="jvTotalDebit" class="text-sm font-black text-blue-950">₹ 0</span>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-[10px] font-extrabold text-rose-700 uppercase block">Total Credit</span>
-                                    <span id="jvTotalCredit" class="text-sm font-black text-rose-950">₹ 0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="p-4 bg-slate-50 border-t border-slate-200">
+                    <label for="jvNarration" class="block font-extrabold text-slate-700 text-[10px] uppercase mb-1">Voucher Narration / Audit Remarks</label>
+                    <input type="text" id="jvNarration" placeholder="Being journal voucher passed towards salary / recoveries adjustment for O & M Division, HESCOM, Sirsi..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-slate-900 focus:ring-2 focus:ring-violet-600 focus:outline-none">
                 </div>
             </div>
         </div>
     </div>
+</div>
     <!-- FULL PROFILE DOSSIER DRAWER -->
     <div id="profileDrawer" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden justify-end">
         <div class="w-full max-w-3xl bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto p-8">
@@ -2034,40 +2054,121 @@
 
         const EARNING_KEYS = ['BASIC', 'DP', 'DA', 'HRA', 'IR', 'CA', 'WA', 'CHARGE_AALOWANCE', 'PERSONAL_PAY', 'PH_ALLOWANCE', 'CASH_DUTY_ALLOWANCE', 'SLWF', 'OTHERS_1', 'OTHERS_2', 'OTHERS_3'];
         const DEDUCTION_KEYS = ['LIC', 'IT', 'PT', 'KPTCL_SOCIETY', 'PLI', 'UNION_FEES', 'SC_ST_WELFARE_FUND', 'HRA_DED', 'URBAN_BANK', 'FAMILY_BENEFIT_FUND', 'FESTIVAL_ADVANCE', 'NDCPS_AMOUNT_10_PERSENT', 'NDCPS_AMOUNT_14_PERSENT', 'LABOUR_WELFARE_FUND', 'RECOVERY', 'WATER_CHARGES', 'DIPLOMA_ENGINEERS_ASSOCIATION', 'OTHERS'];
-        const HEAD_CODES_STORAGE_KEY = 'hescom_salary_deduction_head_codes_v1';
-        const DEFAULT_HEAD_CODES = {
-            'BASIC': '74.1197',
-            'DP': '74.1196'
-        };
+        const HEAD_CODE_SCHEMES = [
+            { code: '501', label: 'NDCPS', badgeClass: 'bg-indigo-50 border-indigo-200 text-indigo-900', activeClass: 'bg-indigo-600 text-white shadow' },
+            { code: '601', label: 'OPS', badgeClass: 'bg-amber-50 border-amber-200 text-amber-900', activeClass: 'bg-amber-600 text-white shadow' },
+            { code: '701', label: 'Code 701', badgeClass: 'bg-emerald-50 border-emerald-200 text-emerald-900', activeClass: 'bg-emerald-600 text-white shadow' },
+            { code: '801', label: 'Code 801', badgeClass: 'bg-purple-50 border-purple-200 text-purple-900', activeClass: 'bg-purple-600 text-white shadow' }
+        ];
 
-        function getHeadCodes() {
-            const merged = Object.assign({}, DEFAULT_HEAD_CODES);
-            try {
-                const raw = localStorage.getItem(HEAD_CODES_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && typeof parsed === 'object') {
-                        Object.keys(parsed).forEach(k => {
-                            if (parsed[k] !== undefined && parsed[k] !== null) {
-                                merged[k] = String(parsed[k]).trim();
-                            }
-                        });
-                    }
-                }
-            } catch (e) {
-                console.warn('Could not read saved head codes:', e);
-            }
-            return merged;
+        // ============================================================
+        // PERMANENT HARD-CODED HEAD ACCOUNT CODES (NOT EDITABLE)
+        // Specify the exact permanent code for each item below.
+        // ============================================================
+        const PERMANENT_HEAD_CODES = Object.freeze({
+            '501': Object.freeze({
+                // --- Earnings (15 Heads) ---
+                'BASIC': '74.1197',
+                'DP': '74.1196',
+                'DA': '',
+                'HRA': '',
+                'IR': '',
+                'CA': '',
+                'WA': '',
+                'CHARGE_AALOWANCE': '',
+                'PERSONAL_PAY': '',
+                'PH_ALLOWANCE': '',
+                'CASH_DUTY_ALLOWANCE': '',
+                'SLWF': '',
+                'OTHERS_1': '',
+                'OTHERS_2': '',
+                'OTHERS_3': '',
+                // --- Deductions (18 Heads) ---
+                'LIC': '',
+                'IT': '',
+                'PT': '',
+                'KPTCL_SOCIETY': '',
+                'PLI': '',
+                'UNION_FEES': '',
+                'SC_ST_WELFARE_FUND': '',
+                'HRA_DED': '',
+                'URBAN_BANK': '',
+                'FAMILY_BENEFIT_FUND': '',
+                'FESTIVAL_ADVANCE': '',
+                'NDCPS_AMOUNT_10_PERSENT': '',
+                'NDCPS_AMOUNT_14_PERSENT': '',
+                'LABOUR_WELFARE_FUND': '',
+                'RECOVERY': '',
+                'WATER_CHARGES': '',
+                'DIPLOMA_ENGINEERS_ASSOCIATION': '',
+                'OTHERS': ''
+            }),
+            '601': Object.freeze({
+                'BASIC': '75.1197',
+                'DP': '74.1196',
+                'DA': '', 'HRA': '', 'IR': '', 'CA': '', 'WA': '', 'CHARGE_AALOWANCE': '',
+                'PERSONAL_PAY': '', 'PH_ALLOWANCE': '', 'CASH_DUTY_ALLOWANCE': '', 'SLWF': '',
+                'OTHERS_1': '', 'OTHERS_2': '', 'OTHERS_3': '',
+                'LIC': '', 'IT': '', 'PT': '', 'KPTCL_SOCIETY': '', 'PLI': '', 'UNION_FEES': '',
+                'SC_ST_WELFARE_FUND': '', 'HRA_DED': '', 'URBAN_BANK': '', 'FAMILY_BENEFIT_FUND': '',
+                'FESTIVAL_ADVANCE': '', 'NDCPS_AMOUNT_10_PERSENT': '', 'NDCPS_AMOUNT_14_PERSENT': '',
+                'LABOUR_WELFARE_FUND': '', 'RECOVERY': '', 'WATER_CHARGES': '',
+                'DIPLOMA_ENGINEERS_ASSOCIATION': '', 'OTHERS': ''
+            }),
+            '701': Object.freeze({
+                'BASIC': '74.1197',
+                'DP': '74.1196',
+                'DA': '', 'HRA': '', 'IR': '', 'CA': '', 'WA': '', 'CHARGE_AALOWANCE': '',
+                'PERSONAL_PAY': '', 'PH_ALLOWANCE': '', 'CASH_DUTY_ALLOWANCE': '', 'SLWF': '',
+                'OTHERS_1': '', 'OTHERS_2': '', 'OTHERS_3': '',
+                'LIC': '', 'IT': '', 'PT': '', 'KPTCL_SOCIETY': '', 'PLI': '', 'UNION_FEES': '',
+                'SC_ST_WELFARE_FUND': '', 'HRA_DED': '', 'URBAN_BANK': '', 'FAMILY_BENEFIT_FUND': '',
+                'FESTIVAL_ADVANCE': '', 'NDCPS_AMOUNT_10_PERSENT': '', 'NDCPS_AMOUNT_14_PERSENT': '',
+                'LABOUR_WELFARE_FUND': '', 'RECOVERY': '', 'WATER_CHARGES': '',
+                'DIPLOMA_ENGINEERS_ASSOCIATION': '', 'OTHERS': ''
+            }),
+            '801': Object.freeze({
+                'BASIC': '74.1197',
+                'DP': '74.1196',
+                'DA': '', 'HRA': '', 'IR': '', 'CA': '', 'WA': '', 'CHARGE_AALOWANCE': '',
+                'PERSONAL_PAY': '', 'PH_ALLOWANCE': '', 'CASH_DUTY_ALLOWANCE': '', 'SLWF': '',
+                'OTHERS_1': '', 'OTHERS_2': '', 'OTHERS_3': '',
+                'LIC': '', 'IT': '', 'PT': '', 'KPTCL_SOCIETY': '', 'PLI': '', 'UNION_FEES': '',
+                'SC_ST_WELFARE_FUND': '', 'HRA_DED': '', 'URBAN_BANK': '', 'FAMILY_BENEFIT_FUND': '',
+                'FESTIVAL_ADVANCE': '', 'NDCPS_AMOUNT_10_PERSENT': '', 'NDCPS_AMOUNT_14_PERSENT': '',
+                'LABOUR_WELFARE_FUND': '', 'RECOVERY': '', 'WATER_CHARGES': '',
+                'DIPLOMA_ENGINEERS_ASSOCIATION': '', 'OTHERS': ''
+            })
+        });
+
+        let activeHeadCodeScheme = '501';
+
+        function normalizePensionCode(emp) {
+            const raw = String(emp?.['NDCPS_NON-NDCPS'] ?? emp?.NDCPS ?? emp?.PENSION_TYPE ?? '').trim().toUpperCase();
+            if (raw === '501' || raw.includes('501') || raw.includes('NDCPS')) return '501';
+            if (raw === '601' || raw.includes('601') || raw === 'OPS') return '601';
+            if (raw === '701' || raw.includes('701')) return '701';
+            if (raw === '801' || raw.includes('801')) return '801';
+            return 'OTHER';
         }
 
-        function saveHeadCodes(codesObj) {
-            const cleaned = {};
-            [...EARNING_KEYS, ...DEDUCTION_KEYS].forEach(k => {
-                const v = codesObj && codesObj[k] !== undefined ? String(codesObj[k]).trim() : '';
-                if (v) cleaned[k] = v;
+        function bifurcateEmployeesByPensionCode(records = globalData) {
+            const groups = { '501': [], '601': [], '701': [], '801': [], 'OTHER': [] };
+            (Array.isArray(records) ? records : []).forEach(emp => {
+                const bucket = normalizePensionCode(emp);
+                groups[bucket].push(emp);
             });
-            localStorage.setItem(HEAD_CODES_STORAGE_KEY, JSON.stringify(cleaned));
-            return cleaned;
+            return groups;
+        }
+
+        function getHeadCodesAll() {
+            return PERMANENT_HEAD_CODES;
+        }
+
+        function getHeadCodes(scheme = '501') {
+            const alias = { NDCPS: '501', OPS: '601' };
+            const code = alias[String(scheme).toUpperCase()] || String(scheme);
+            return PERMANENT_HEAD_CODES[code] || PERMANENT_HEAD_CODES['501'];
         }
 
         function formatHeadLabelWithCode(key, headCodes) {
@@ -2076,27 +2177,91 @@
             return code ? `${readable}-${code}` : readable;
         }
 
+        function renderHeadCodeBifurcationSummary() {
+            const summaryEl = document.getElementById('hcBifurcationSummary');
+            if (!summaryEl) return;
+            const groups = bifurcateEmployeesByPensionCode(globalData);
+
+            summaryEl.innerHTML = HEAD_CODE_SCHEMES.map(s => {
+                const count = groups[s.code]?.length || 0;
+                return `
+                    <button type="button" onclick="switchHeadCodeScheme('${s.code}')" class="p-3 rounded-2xl border text-left transition hover:scale-[1.01] ${s.badgeClass}">
+                        <div class="text-[10px] font-black uppercase tracking-wider">NDCPS_NON-NDCPS: ${s.code}</div>
+                        <div class="text-sm font-black mt-0.5">${s.label}</div>
+                        <div class="text-xs font-bold mt-1 opacity-80">${count} Employee${count === 1 ? '' : 's'}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function buildHeadCodeSectionsDOM(allCodes) {
+            const container = document.getElementById('hcSectionsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const buildGridHtml = (keys, schemeCode, schemeCodes) => keys.map(key => {
+                const val = String(schemeCodes[key] || '').trim();
+                const displayVal = val || 'Not Assigned';
+                const valClass = val
+                    ? 'bg-slate-100 border-slate-300 text-slate-900 font-mono font-bold'
+                    : 'bg-slate-50 border-slate-200 text-slate-400 italic';
+                return `
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-extrabold text-slate-700 text-[10px] uppercase truncate" title="${key}">${key.replace(/_/g, ' ')}</span>
+                            <i class="fa-solid fa-lock text-[9px] text-slate-400" title="Permanent (Read-Only)"></i>
+                        </div>
+                        <div class="w-full px-2.5 py-1.5 mt-1 border rounded-lg text-xs select-all ${valClass}">${displayVal}</div>
+                    </div>
+                `;
+            }).join('');
+
+            HEAD_CODE_SCHEMES.forEach(({ code, label }) => {
+                const schemeCodes = allCodes[code] || {};
+                const sec = document.createElement('div');
+                sec.id = `hcSection-${code}`;
+                sec.className = code === activeHeadCodeScheme ? 'space-y-4' : 'space-y-4 hidden';
+                sec.innerHTML = `
+                    <div class="space-y-3 bg-white p-5 rounded-2xl border border-blue-200 shadow-sm">
+                        <h4 class="font-black text-blue-950 uppercase tracking-wider text-xs border-b border-blue-100 pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-coins text-blue-600"></i> <span>${code} (${label}) — Earnings Keys Account Codes (15 Heads)</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            ${buildGridHtml(EARNING_KEYS, code, schemeCodes)}
+                        </div>
+                    </div>
+                    <div class="space-y-3 bg-white p-5 rounded-2xl border border-rose-200 shadow-sm">
+                        <h4 class="font-black text-rose-950 uppercase tracking-wider text-xs border-b border-rose-100 pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-receipt text-rose-600"></i> <span>${code} (${label}) — Deduction Keys Account Codes (18 Heads)</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            ${buildGridHtml(DEDUCTION_KEYS, code, schemeCodes)}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(sec);
+            });
+        }
+
+        function switchHeadCodeScheme(code) {
+            activeHeadCodeScheme = HEAD_CODE_SCHEMES.some(s => s.code === String(code)) ? String(code) : '501';
+
+            HEAD_CODE_SCHEMES.forEach(s => {
+                const sec = document.getElementById(`hcSection-${s.code}`);
+                const btn = document.getElementById(`hcTab-${s.code}`);
+                if (sec) sec.classList.toggle('hidden', s.code !== activeHeadCodeScheme);
+                if (btn) {
+                    btn.className = s.code === activeHeadCodeScheme
+                        ? `px-4 py-2 rounded-xl font-black text-xs transition ${s.activeClass}`
+                        : 'px-4 py-2 rounded-xl font-black text-xs bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition';
+                }
+            });
+        }
+
         function openHeadCodesModal() {
-            const codes = getHeadCodes();
-            const earnGrid = document.getElementById('earningCodesGrid');
-            const dedGrid = document.getElementById('deductionCodesGrid');
-
-            const buildInputs = (keys, gridEl) => {
-                gridEl.innerHTML = '';
-                keys.forEach(key => {
-                    const div = document.createElement('div');
-                    div.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200';
-                    const safeVal = String(codes[key] || '').replace(/"/g, '&quot;');
-                    div.innerHTML = `
-                        <label for="headCodeInput_${key}" class="block font-extrabold text-slate-700 text-[10px] uppercase truncate" title="${key}">${key.replace(/_/g, ' ')}</label>
-                        <input type="text" id="headCodeInput_${key}" data-head-key="${key}" value="${safeVal}" placeholder="e.g. 74.1197" class="w-full px-2.5 py-1.5 mt-1 bg-white border border-slate-300 rounded-lg font-mono font-bold text-slate-900 text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
-                    `;
-                    gridEl.appendChild(div);
-                });
-            };
-
-            buildInputs(EARNING_KEYS, earnGrid);
-            buildInputs(DEDUCTION_KEYS, dedGrid);
+            renderHeadCodeBifurcationSummary();
+            buildHeadCodeSectionsDOM(getHeadCodesAll());
+            switchHeadCodeScheme(activeHeadCodeScheme);
 
             const modal = document.getElementById('headCodesModal');
             modal.classList.remove('hidden');
@@ -2107,34 +2272,6 @@
             const modal = document.getElementById('headCodesModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }
-
-        function saveHeadCodesFromModal() {
-            const nextCodes = {};
-            document.querySelectorAll('#headCodesModal input[data-head-key]').forEach(inp => {
-                const k = inp.getAttribute('data-head-key');
-                const val = inp.value.trim();
-                if (val) nextCodes[k] = val;
-            });
-            saveHeadCodes(nextCodes);
-            closeHeadCodesModal();
-
-            const abstractModal = document.getElementById('abstractModal');
-            if (abstractModal && !abstractModal.classList.contains('hidden')) {
-                const titleEl = document.getElementById('abstractDispTitleLeft');
-                const match = titleEl && titleEl.innerText.match(/\[Group Code:\s*([^\]]+)\]/i);
-                if (match) {
-                    const grpCode = match[1].trim();
-                    const grpLabel = titleEl.innerText.replace(/^Abstract:\s*/i, '').replace(/\s*\[Group Code:[^\]]+\].*$/i, '').trim();
-                    generateAbstract(grpCode, grpLabel);
-                }
-            }
-            alert('Head Account Codes saved permanently and updated for Abstract of Salary!');
-        }
-
-        function resetHeadCodesToDefaults() {
-            localStorage.setItem(HEAD_CODES_STORAGE_KEY, JSON.stringify(DEFAULT_HEAD_CODES));
-            openHeadCodesModal();
         }
         const PROFILE_EDIT_HEADERS = ALL_HEADERS.slice(0, ALL_HEADERS.indexOf("NHSCARREER_ADVANCEMENT") + 1);
 
@@ -4826,386 +4963,288 @@ function openPensionsModal() {
         // ==========================================
         // JOURNAL VOUCHER (JV) MODULE FUNCTIONS
         // ==========================================
-        const ALL_JV_HEAD_KEYS = [...EARNING_KEYS, ...DEDUCTION_KEYS];
+       const ALL_JV_HEAD_KEYS = [...EARNING_KEYS, ...DEDUCTION_KEYS];
 
-        function openJVModal() {
-            const modal = document.getElementById('jvModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+function openJVModal() {
+    const modal = document.getElementById('jvModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
 
-            const dateInp = document.getElementById('jvVoucherDate');
-            if (dateInp && !dateInp.value) {
-                const today = new Date();
-                dateInp.value = today.toISOString().split('T')[0];
+    const dateInp = document.getElementById('jvVoucherDate');
+    if (dateInp && !dateInp.value) dateInp.value = new Date().toISOString().split('T')[0];
+
+    const vNoInp = document.getElementById('jvVoucherNo');
+    if (vNoInp && !vNoInp.value) {
+        const m = (typeof selectedMonth !== 'undefined' && selectedMonth && selectedMonth !== '-') ? selectedMonth : new Date().toISOString().slice(0, 7);
+        vNoInp.value = `JV-${m}-01`;
+    }
+
+    const tbody = document.getElementById('jvTableBody');
+    if (tbody && tbody.children.length === 0) { addJVRow(); addJVRow(); }
+    recalculateJVTotals();
+}
+
+function closeJVModal() {
+    const modal = document.getElementById('jvModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+function buildJVHeadOptionsHtml(selectedKey = '') {
+    let opts = `<option value="">-- Custom / Manual Head --</option>`;
+    ALL_JV_HEAD_KEYS.forEach(k => {
+        const sel = k === selectedKey ? 'selected' : '';
+        opts += `<option value="${k}" ${sel}>${k.replace(/_/g, ' ')}</option>`;
+    });
+    return opts;
+}
+
+function getActiveJVSchemeCodes() {
+    const scheme = document.getElementById('jvSchemeSelect')?.value || '501';
+    return typeof getHeadCodes === 'function' ? getHeadCodes(scheme) : {};
+}
+
+function addJVRow(headKey = '', accCode = '', particulars = '', debitVal = 0, creditVal = 0) {
+    const tbody = document.getElementById('jvTableBody');
+    if (!tbody) return;
+    const codesMap = getActiveJVSchemeCodes();
+    const resolvedCode = accCode || (headKey && codesMap[headKey] ? codesMap[headKey] : '');
+
+    const tr = document.createElement('tr');
+    tr.className = "hover:bg-violet-50/40 transition jv-line-row";
+    tr.innerHTML = `
+        <td class="py-2 px-3 font-bold text-slate-500 jv-slno"></td>
+        <td class="py-2 px-2">
+            <select onchange="onJVHeadChanged(this)" class="w-full p-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800 jv-head-select">
+                ${buildJVHeadOptionsHtml(headKey)}
+            </select>
+        </td>
+        <td class="py-2 px-2">
+            <input type="text" value="${String(resolvedCode).replace(/"/g, '&quot;')}" readonly placeholder="Auto" class="w-full p-1.5 bg-slate-100 border border-slate-300 rounded-lg font-mono font-bold text-indigo-900 text-xs cursor-not-allowed jv-code-input">
+        </td>
+        <td class="py-2 px-2">
+            <input type="text" value="${String(particulars).replace(/"/g, '&quot;')}" placeholder="Enter particulars..." class="w-full p-1.5 bg-white border border-slate-300 rounded-lg font-semibold text-slate-900 text-xs jv-part-input">
+        </td>
+        <td class="py-2 px-2">
+            <input type="number" step="1" min="0" value="${Math.round(parseFloat(debitVal) || 0)}" oninput="recalculateJVTotals()" class="w-full p-1.5 bg-blue-50/50 border border-blue-200 rounded-lg font-extrabold text-blue-950 text-xs text-right jv-debit-input">
+        </td>
+        <td class="py-2 px-2">
+            <input type="number" step="1" min="0" value="${Math.round(parseFloat(creditVal) || 0)}" oninput="recalculateJVTotals()" class="w-full p-1.5 bg-rose-50/50 border border-rose-200 rounded-lg font-extrabold text-rose-950 text-xs text-right jv-credit-input">
+        </td>
+        <td class="py-2 px-2 text-center">
+            <button type="button" onclick="removeJVRow(this)" class="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        </td>
+    `;
+    tbody.appendChild(tr);
+    refreshJVSlNos();
+    recalculateJVTotals();
+}
+
+function rebindJVCodesToScheme() {
+    const codesMap = getActiveJVSchemeCodes();
+    document.querySelectorAll('#jvTableBody tr.jv-line-row').forEach(tr => {
+        const key = tr.querySelector('.jv-head-select')?.value || '';
+        const codeInp = tr.querySelector('.jv-code-input');
+        if (codeInp && key) codeInp.value = codesMap[key] || '';
+    });
+}
+
+function removeJVRow(btnEl) { btnEl.closest('tr')?.remove(); refreshJVSlNos(); recalculateJVTotals(); }
+function clearJVRows() { const tbody = document.getElementById('jvTableBody'); if (tbody) tbody.innerHTML = ''; recalculateJVTotals(); }
+function refreshJVSlNos() { document.querySelectorAll('#jvTableBody tr.jv-line-row').forEach((tr, i) => { const c = tr.querySelector('.jv-slno'); if (c) c.innerText = i + 1; }); }
+
+function onJVHeadChanged(selectEl) {
+    const key = selectEl.value;
+    const tr = selectEl.closest('tr');
+    if (!tr || !key) return;
+    const codesMap = getActiveJVSchemeCodes();
+    const codeInp = tr.querySelector('.jv-code-input');
+    const partInp = tr.querySelector('.jv-part-input');
+    if (codeInp) codeInp.value = codesMap[key] || '';
+    if (partInp && !partInp.value.trim()) partInp.value = key.replace(/_/g, ' ');
+}
+
+function autoPopulateJVFromSalaryData() {
+    const grpFilter = document.getElementById('jvGroupFilter')?.value || 'ALL';
+    const selectedScheme = document.getElementById('jvSchemeSelect')?.value || '501';
+    let filtered = Array.isArray(globalData) ? globalData : [];
+    let scopeLabel = 'All Groups';
+    if (grpFilter !== 'ALL') {
+        filtered = filtered.filter(emp => String(emp.GROUP_CODE_NO || '').trim() === String(grpFilter));
+        scopeLabel = document.querySelector(`#jvGroupFilter option[value="${grpFilter}"]`)?.textContent.trim() || `Group ${grpFilter}`;
+    }
+    if (!filtered.length) { alert(`No salary records found for ${scopeLabel}.`); return; }
+
+    const earnBreakdown = Object.fromEntries(EARNING_KEYS.filter(k => k !== 'BASIC').map(k => [k, 0]));
+    const dedBreakdown = Object.fromEntries(DEDUCTION_KEYS.map(k => [k, 0]));
+    let netPayTotal = 0;
+    const basicByScheme = { '501': 0, '601': 0, '701': 0, '801': 0 };
+    const schemeBasicCodes = {
+        '501': '74.1197',
+        '601': '75.1197',
+        '701': String(PERMANENT_HEAD_CODES?.['701']?.BASIC || '74.1197'),
+        '801': String(PERMANENT_HEAD_CODES?.['801']?.BASIC || '74.1197')
+    };
+
+    filtered.forEach(emp => {
+        const scheme = normalizePensionCode(emp);
+        const basic = parseFloat(emp.BASIC) || 0;
+        if (basicByScheme[scheme] !== undefined) basicByScheme[scheme] += basic;
+        else basicByScheme['501'] += basic;
+        EARNING_KEYS.filter(k => k !== 'BASIC').forEach(k => earnBreakdown[k] += parseFloat(emp[k]) || 0);
+        DEDUCTION_KEYS.forEach(k => dedBreakdown[k] += parseFloat(emp[k]) || 0);
+        netPayTotal += parseFloat(emp.NET_PAY) || 0;
+    });
+
+    clearJVRows();
+    const jvCodes = typeof getHeadCodes === 'function' ? getHeadCodes(selectedScheme) : {};
+    let totalDebitAdded = 0, totalCreditAdded = 0;
+
+    // BASIC is bifurcated by the employee's own pension/head-code scheme.
+    Object.keys(basicByScheme).forEach(scheme => {
+        const amount = Math.round(basicByScheme[scheme] || 0);
+        if (!amount) return;
+        const schemeLabel = HEAD_CODE_SCHEMES.find(x => x.code === scheme)?.label || scheme;
+        totalDebitAdded += amount;
+        addJVRow('BASIC', schemeBasicCodes[scheme],
+            `BASIC (${scheme} - ${schemeLabel}, ${scopeLabel})`, amount, 0);
+    });
+
+    // Every other common head is consolidated by its configured account code.
+    const consolidate = (keys, mapData, side) => {
+        const order = [], buckets = {};
+        keys.forEach(k => {
+            const amt = Math.round(mapData[k] || 0);
+            if (!amt) return;
+            const code = jvCodes?.[k] ? String(jvCodes[k]).trim() : '';
+            const gk = code ? `CODE::${code}` : `KEY::${k}`;
+            if (!buckets[gk]) { buckets[gk] = { firstKey: k, code, heads: [k.replace(/_/g, ' ')], amount: 0 }; order.push(gk); }
+            else buckets[gk].heads.push(k.replace(/_/g, ' '));
+            buckets[gk].amount += amt;
+        });
+        order.forEach(gk => {
+            const item = buckets[gk];
+            const joined = item.heads.join(' + ');
+            const selKey = item.heads.length === 1 ? item.firstKey : '';
+            if (side === 'debit') {
+                totalDebitAdded += item.amount;
+                addJVRow(selKey, item.code, `${joined} (${scopeLabel}, ${filtered.length} Staff)`, item.amount, 0);
+            } else {
+                totalCreditAdded += item.amount;
+                addJVRow(selKey, item.code, `${joined} Recovery (${scopeLabel})`, 0, item.amount);
             }
+        });
+    };
 
-            const tbody = document.getElementById('jvTableBody');
-            if (tbody && tbody.children.length === 0) {
-                addJVRow();
-                addJVRow();
-            }
-            recalculateJVTotals();
+    consolidate(EARNING_KEYS.filter(k => k !== 'BASIC'), earnBreakdown, 'debit');
+    consolidate(DEDUCTION_KEYS, dedBreakdown, 'credit');
+
+    const roundedNet = Math.round(netPayTotal) || Math.max(0, totalDebitAdded - totalCreditAdded);
+    if (roundedNet > 0) addJVRow('', '', `Net Salary Payable Control (${scopeLabel})`, 0, roundedNet);
+
+    const narrInp = document.getElementById('jvNarration');
+    if (narrInp) narrInp.value = `Salary JV — all four Head Code schemes, ${scopeLabel} (${selectedMonth || 'Current Month'}, BR: ${selectedBRNo || '-'}) — ${filtered.length} employees.`;
+    recalculateJVTotals();
+}
+function autoBalanceJVDifference() {
+    const rows = collectJVRowsData();
+    const diff = rows.reduce((s, r) => s + r.debit, 0) - rows.reduce((s, r) => s + r.credit, 0);
+    if (!diff) { alert("Journal Voucher is already balanced."); return; }
+    if (diff > 0) addJVRow('', 'ADJ', 'Rounding / Control Adjustment (Credit)', 0, diff);
+    else addJVRow('', 'ADJ', 'Rounding / Control Adjustment (Debit)', Math.abs(diff), 0);
+}
+
+function recalculateJVTotals() {
+    let totalDebit = 0, totalCredit = 0, lineCount = 0;
+    document.querySelectorAll('#jvTableBody tr.jv-line-row').forEach(tr => {
+        lineCount++;
+        totalDebit += Math.round(parseFloat(tr.querySelector('.jv-debit-input')?.value) || 0);
+        totalCredit += Math.round(parseFloat(tr.querySelector('.jv-credit-input')?.value) || 0);
+    });
+    const diff = totalDebit - totalCredit;
+    document.getElementById('jvTotalDebit').innerText = `₹ ${totalDebit.toLocaleString('en-IN')}`;
+    document.getElementById('jvTotalCredit').innerText = `₹ ${totalCredit.toLocaleString('en-IN')}`;
+    document.getElementById('jvLineCount').innerText = `${lineCount} ${lineCount === 1 ? 'Line' : 'Lines'}`;
+    const badge = document.getElementById('jvBalanceBadge');
+    if (diff === 0 && (totalDebit || totalCredit)) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 w-fit";
+        badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Balanced`;
+    } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-100 text-amber-900 border border-amber-300 w-fit";
+        badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Diff: ₹ ${diff.toLocaleString('en-IN')}`;
+    }
+}
+
+function collectJVRowsData() {
+    const list = [];
+    document.querySelectorAll('#jvTableBody tr.jv-line-row').forEach((tr, idx) => {
+        const headKey = tr.querySelector('.jv-head-select')?.value || '';
+        const code = (tr.querySelector('.jv-code-input')?.value || '').trim();
+        const part = (tr.querySelector('.jv-part-input')?.value || '').trim();
+        const debit = Math.round(parseFloat(tr.querySelector('.jv-debit-input')?.value) || 0);
+        const credit = Math.round(parseFloat(tr.querySelector('.jv-credit-input')?.value) || 0);
+        if (headKey || code || part || debit || credit) {
+            list.push({ slNo: idx + 1, headKey, head: headKey ? headKey.replace(/_/g, ' ') : 'Manual Entry', accountCode: code || '-', particulars: part || (headKey ? headKey.replace(/_/g, ' ') : '-'), debit, credit });
         }
+    });
+    return list;
+}
 
-        function closeJVModal() {
-            const modal = document.getElementById('jvModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+function saveJVDraft() {
+    const vNo = (document.getElementById('jvVoucherNo')?.value || 'JV-DRAFT').trim();
+    const draft = { voucherNo: vNo, voucherDate: document.getElementById('jvVoucherDate')?.value || '', scheme: document.getElementById('jvSchemeSelect')?.value || '501', group: document.getElementById('jvGroupFilter')?.value || 'ALL', narration: document.getElementById('jvNarration')?.value || '', rows: collectJVRowsData() };
+    localStorage.setItem(`hescom_jv_draft_${vNo}`, JSON.stringify(draft));
+    localStorage.setItem('hescom_jv_last_draft', JSON.stringify(draft));
+    alert(`Saved JV draft "${vNo}" (${draft.rows.length} lines).`);
+}
 
-        function buildJVHeadOptionsHtml(selectedKey = '') {
-            let opts = `<option value="">-- Custom / Manual Head --</option>`;
-            ALL_JV_HEAD_KEYS.forEach(k => {
-                const label = k.replace(/_/g, ' ');
-                const sel = k === selectedKey ? 'selected' : '';
-                opts += `<option value="${k}" ${sel}>${label}</option>`;
-            });
-            return opts;
-        }
+function loadJVDraft() {
+    const vNo = (document.getElementById('jvVoucherNo')?.value || '').trim();
+    const raw = (vNo && localStorage.getItem(`hescom_jv_draft_${vNo}`)) || localStorage.getItem('hescom_jv_last_draft');
+    if (!raw) { alert("No saved JV draft found."); return; }
+    const draft = JSON.parse(raw);
+    document.getElementById('jvVoucherNo').value = draft.voucherNo || '';
+    document.getElementById('jvVoucherDate').value = draft.voucherDate || '';
+    document.getElementById('jvSchemeSelect').value = draft.scheme || '501';
+    document.getElementById('jvGroupFilter').value = draft.group || 'ALL';
+    document.getElementById('jvNarration').value = draft.narration || '';
+    clearJVRows();
+    (draft.rows || []).forEach(r => addJVRow(r.headKey || '', r.accountCode || '', r.particulars || '', r.debit || 0, r.credit || 0));
+    recalculateJVTotals();
+}
 
-        function addJVRow(headKey = '', accCode = '', particulars = '', debitVal = 0, creditVal = 0) {
-            const tbody = document.getElementById('jvTableBody');
-            if (!tbody) return;
+function exportJVToExcel() {
+    const rows = collectJVRowsData();
+    if (!rows.length) { alert("Please add at least one Journal Voucher entry before exporting."); return; }
+    const vNo = (document.getElementById('jvVoucherNo')?.value || 'JV').trim();
+    const vDate = (document.getElementById('jvVoucherDate')?.value || '').trim();
+    const scheme = document.getElementById('jvSchemeSelect')?.value || '501';
+    const narr = (document.getElementById('jvNarration')?.value || '').trim();
+    const sheetRows = rows.map(r => ({ 'Sl.No': r.slNo, 'Voucher No': vNo, 'Voucher Date': vDate, 'Scheme': scheme, 'Head': r.head, 'Account Code': r.accountCode, 'Particulars': r.particulars, 'Debit (INR)': r.debit, 'Credit (INR)': r.credit, 'Narration': narr }));
+    sheetRows.push({ 'Sl.No': '', 'Voucher No': vNo, 'Voucher Date': vDate, 'Scheme': scheme, 'Head': 'TOTAL', 'Account Code': '', 'Particulars': 'Total Debit / Credit', 'Debit (INR)': rows.reduce((s, r) => s + r.debit, 0), 'Credit (INR)': rows.reduce((s, r) => s + r.credit, 0), 'Narration': narr });
+    const ws = XLSX.utils.json_to_sheet(sheetRows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Journal_Voucher');
+    XLSX.writeFile(wb, `HESCOM_Sirsi_${vNo.replace(/[^a-zA-Z0-9_-]/g, '_')}.xlsx`);
+}
 
-            const codesMap = typeof getHeadCodes === 'function' ? getHeadCodes() : {};
-            const resolvedCode = accCode || (headKey && codesMap[headKey] ? codesMap[headKey] : '');
-
-            const tr = document.createElement('tr');
-            tr.className = "hover:bg-violet-50/40 transition jv-line-row";
-            tr.innerHTML = `
-                <td class="py-2 px-3 font-bold text-slate-500 jv-slno"></td>
-                <td class="py-2 px-2">
-                    <select onchange="onJVHeadChanged(this)" class="w-full p-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800 jv-head-select">
-                        ${buildJVHeadOptionsHtml(headKey)}
-                    </select>
-                </td>
-                <td class="py-2 px-2">
-                    <input type="text" value="${String(resolvedCode).replace(/"/g, '&quot;')}" placeholder="e.g. 74.1197" class="w-full p-1.5 bg-white border border-slate-300 rounded-lg font-mono font-bold text-indigo-800 text-xs jv-code-input">
-                </td>
-                <td class="py-2 px-2">
-                    <input type="text" value="${String(particulars).replace(/"/g, '&quot;')}" placeholder="Enter particulars / account head description..." class="w-full p-1.5 bg-white border border-slate-300 rounded-lg font-semibold text-slate-900 text-xs jv-part-input">
-                </td>
-                <td class="py-2 px-2">
-                    <input type="number" step="1" min="0" value="${Math.round(parseFloat(debitVal) || 0)}" oninput="recalculateJVTotals()" class="w-full p-1.5 bg-blue-50/50 border border-blue-200 rounded-lg font-extrabold text-blue-950 text-xs text-right jv-debit-input">
-                </td>
-                <td class="py-2 px-2">
-                    <input type="number" step="1" min="0" value="${Math.round(parseFloat(creditVal) || 0)}" oninput="recalculateJVTotals()" class="w-full p-1.5 bg-rose-50/50 border border-rose-200 rounded-lg font-extrabold text-rose-950 text-xs text-right jv-credit-input">
-                </td>
-                <td class="py-2 px-2 text-center">
-                    <button type="button" onclick="removeJVRow(this)" class="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition" title="Remove Line">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                </td>
-            `;
-            tbody.appendChild(tr);
-            refreshJVSlNos();
-            recalculateJVTotals();
-        }
-
-        function removeJVRow(btnEl) {
-            const tr = btnEl.closest('tr');
-            if (tr) tr.remove();
-            refreshJVSlNos();
-            recalculateJVTotals();
-        }
-
-        function clearJVRows() {
-            const tbody = document.getElementById('jvTableBody');
-            if (tbody) tbody.innerHTML = '';
-            recalculateJVTotals();
-        }
-
-        function refreshJVSlNos() {
-            const rows = document.querySelectorAll('#jvTableBody tr.jv-line-row');
-            rows.forEach((tr, idx) => {
-                const cell = tr.querySelector('.jv-slno');
-                if (cell) cell.innerText = idx + 1;
-            });
-        }
-
-        function onJVHeadChanged(selectEl) {
-            const key = selectEl.value;
-            const tr = selectEl.closest('tr');
-            if (!tr || !key) return;
-
-            const codesMap = typeof getHeadCodes === 'function' ? getHeadCodes() : {};
-            const codeInp = tr.querySelector('.jv-code-input');
-            const partInp = tr.querySelector('.jv-part-input');
-
-            if (codeInp && codesMap[key]) {
-                codeInp.value = codesMap[key];
-            }
-            if (partInp && !partInp.value.trim()) {
-                partInp.value = key.replace(/_/g, ' ');
-            }
-        }
-
-        function autoPopulateJVFromSalaryData() {
-            const grpFilter = document.getElementById('jvGroupFilter')?.value || 'ALL';
-            let filtered = Array.isArray(globalData) ? globalData : [];
-            let scopeLabel = 'All Groups';
-
-            if (grpFilter !== 'ALL') {
-                filtered = filtered.filter(emp => String(emp.GROUP_CODE_NO || '').trim() === String(grpFilter));
-                const selOpt = document.querySelector(`#jvGroupFilter option[value="${grpFilter}"]`);
-                scopeLabel = selOpt ? selOpt.textContent.trim() : `Group ${grpFilter}`;
-            }
-
-            if (filtered.length === 0) {
-                alert(`No salary records found for ${scopeLabel}.`);
-                return;
-            }
-
-            const earnBreakdown = {};
-            EARNING_KEYS.forEach(k => earnBreakdown[k] = 0);
-            const dedBreakdown = {};
-            DEDUCTION_KEYS.forEach(k => dedBreakdown[k] = 0);
-
-            let netPayTotal = 0;
-
-            filtered.forEach(emp => {
-                EARNING_KEYS.forEach(k => {
-                    earnBreakdown[k] += parseFloat(emp[k]) || 0;
-                });
-                DEDUCTION_KEYS.forEach(k => {
-                    dedBreakdown[k] += parseFloat(emp[k]) || 0;
-                });
-                netPayTotal += parseFloat(emp.NET_PAY) || 0;
-            });
-
-            clearJVRows();
-
-            let totalDebitAdded = 0;
-            let totalCreditAdded = 0;
-
-            const jvCodes = typeof getHeadCodes === 'function' ? getHeadCodes() : {};
-            const consolidateJVHeads = (keys, breakdownMap, side) => {
-                const order = [];
-                const map = {};
-                keys.forEach(k => {
-                    const amt = Math.round(breakdownMap[k] || 0);
-                    if (amt > 0) {
-                        const code = jvCodes && jvCodes[k] ? String(jvCodes[k]).trim() : '';
-                        const grpKey = code ? `CODE::${code}` : `KEY::${k}`;
-                        if (!map[grpKey]) {
-                            map[grpKey] = { firstKey: k, code: code, heads: [k.replace(/_/g, ' ')], amount: 0 };
-                            order.push(grpKey);
-                        } else {
-                            map[grpKey].heads.push(k.replace(/_/g, ' '));
-                        }
-                        map[grpKey].amount += amt;
-                    }
-                });
-                order.forEach(gk => {
-                    const item = map[gk];
-                    const joined = item.heads.join(' + ');
-                    const selKey = item.heads.length === 1 ? item.firstKey : '';
-                    if (side === 'debit') {
-                        totalDebitAdded += item.amount;
-                        addJVRow(selKey, item.code, `${joined} (${scopeLabel}, ${filtered.length} Staff)`, item.amount, 0);
-                    } else {
-                        totalCreditAdded += item.amount;
-                        addJVRow(selKey, item.code, `${joined} Recovery (${scopeLabel})`, 0, item.amount);
-                    }
-                });
-            };
-
-            consolidateJVHeads(EARNING_KEYS, earnBreakdown, 'debit');
-            consolidateJVHeads(DEDUCTION_KEYS, dedBreakdown, 'credit');
-
-            const roundedNet = Math.round(netPayTotal) || Math.max(0, totalDebitAdded - totalCreditAdded);
-            if (roundedNet > 0) {
-                totalCreditAdded += roundedNet;
-                addJVRow('', '', `Net Salary Payable Control (${scopeLabel})`, 0, roundedNet);
-            }
-
-            const narrInp = document.getElementById('jvNarration');
-            if (narrInp) {
-                const mText = (typeof selectedMonth !== 'undefined' && selectedMonth && selectedMonth !== '-') ? selectedMonth : 'Current Month';
-                narrInp.value = `Salary Journal Voucher for ${scopeLabel} (${mText}, BR: ${selectedBRNo || '-'}) — ${filtered.length} employees.`;
-            }
-
-            recalculateJVTotals();
-        }
-
-        function recalculateJVTotals() {
-            let totalDebit = 0;
-            let totalCredit = 0;
-
-            document.querySelectorAll('#jvTableBody tr.jv-line-row').forEach(tr => {
-                const d = parseFloat(tr.querySelector('.jv-debit-input')?.value) || 0;
-                const c = parseFloat(tr.querySelector('.jv-credit-input')?.value) || 0;
-                totalDebit += Math.round(d);
-                totalCredit += Math.round(c);
-            });
-
-            const diff = totalDebit - totalCredit;
-            const debitEl = document.getElementById('jvTotalDebit');
-            const creditEl = document.getElementById('jvTotalCredit');
-            const badgeEl = document.getElementById('jvBalanceBadge');
-
-            if (debitEl) debitEl.innerText = `₹ ${totalDebit.toLocaleString('en-IN')}`;
-            if (creditEl) creditEl.innerText = `₹ ${totalCredit.toLocaleString('en-IN')}`;
-
-            if (badgeEl) {
-                if (diff === 0 && (totalDebit > 0 || totalCredit > 0)) {
-                    badgeEl.className = "px-3 py-1 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300";
-                    badgeEl.innerText = "Balanced (Diff: ₹ 0)";
-                } else {
-                    badgeEl.className = "px-3 py-1 rounded-full text-[11px] font-black bg-amber-100 text-amber-900 border border-amber-300";
-                    badgeEl.innerText = `Difference: ₹ ${diff.toLocaleString('en-IN')}`;
-                }
-            }
-        }
-
-        function collectJVRowsData() {
-            const list = [];
-            document.querySelectorAll('#jvTableBody tr.jv-line-row').forEach((tr, idx) => {
-                const headSel = tr.querySelector('.jv-head-select')?.value || '';
-                const code = (tr.querySelector('.jv-code-input')?.value || '').trim();
-                const part = (tr.querySelector('.jv-part-input')?.value || '').trim();
-                const debit = Math.round(parseFloat(tr.querySelector('.jv-debit-input')?.value) || 0);
-                const credit = Math.round(parseFloat(tr.querySelector('.jv-credit-input')?.value) || 0);
-
-                if (headSel || code || part || debit > 0 || credit > 0) {
-                    list.push({
-                        slNo: idx + 1,
-                        head: headSel ? headSel.replace(/_/g, ' ') : 'Manual Entry',
-                        accountCode: code || '-',
-                        particulars: part || (headSel ? headSel.replace(/_/g, ' ') : '-'),
-                        debit,
-                        credit
-                    });
-                }
-            });
-            return list;
-        }
-
-        function exportJVToExcel() {
-            const rows = collectJVRowsData();
-            if (rows.length === 0) {
-                alert("Please add at least one Journal Voucher entry before exporting.");
-                return;
-            }
-            const vNo = (document.getElementById('jvVoucherNo')?.value || 'JV').trim();
-            const vDate = (document.getElementById('jvVoucherDate')?.value || '').trim();
-            const narr = (document.getElementById('jvNarration')?.value || '').trim();
-
-            const sheetRows = rows.map(r => ({
-                'Sl.No': r.slNo,
-                'Voucher No': vNo,
-                'Voucher Date': vDate,
-                'Head': r.head,
-                'Account Code': r.accountCode,
-                'Particulars': r.particulars,
-                'Debit (INR)': r.debit,
-                'Credit (INR)': r.credit,
-                'Narration': narr
-            }));
-
-            const totalD = rows.reduce((s, r) => s + r.debit, 0);
-            const totalC = rows.reduce((s, r) => s + r.credit, 0);
-            sheetRows.push({
-                'Sl.No': '',
-                'Voucher No': vNo,
-                'Voucher Date': vDate,
-                'Head': 'TOTAL',
-                'Account Code': '',
-                'Particulars': 'Total Debit / Credit',
-                'Debit (INR)': totalD,
-                'Credit (INR)': totalC,
-                'Narration': narr
-            });
-
-            const ws = XLSX.utils.json_to_sheet(sheetRows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Journal_Voucher');
-            const safeVNo = vNo.replace(/[^a-zA-Z0-9_-]/g, '_');
-            XLSX.writeFile(wb, `HESCOM_Sirsi_${safeVNo}.xlsx`);
-        }
-
-        function printJVSheet() {
-            const rows = collectJVRowsData();
-            if (rows.length === 0) {
-                alert("Please add at least one Journal Voucher entry before printing.");
-                return;
-            }
-            const vNo = (document.getElementById('jvVoucherNo')?.value || 'JV-DRAFT').trim();
-            const vDate = (document.getElementById('jvVoucherDate')?.value || '-').trim();
-            const narr = (document.getElementById('jvNarration')?.value || '-').trim();
-            const totalD = rows.reduce((s, r) => s + r.debit, 0);
-            const totalC = rows.reduce((s, r) => s + r.credit, 0);
-
-            const bodyHtml = rows.map(r => `
-                <tr>
-                    <td style="text-align:center;">${r.slNo}</td>
-                    <td>${r.accountCode}</td>
-                    <td><strong>${r.particulars}</strong> <span style="color:#64748b;font-size:10px;">(${r.head})</span></td>
-                    <td style="text-align:right;font-weight:bold;">${r.debit > 0 ? r.debit.toLocaleString('en-IN') : '-'}</td>
-                    <td style="text-align:right;font-weight:bold;">${r.credit > 0 ? r.credit.toLocaleString('en-IN') : '-'}</td>
-                </tr>
-            `).join('');
-
-            const win = window.open('', '_blank', 'width=1050,height=740');
-            if (!win) { window.print(); return; }
-
-            win.document.write(`
-                <html><head><title>Journal Voucher - ${vNo}</title>
-                <style>
-                    @page { size: A4 landscape; margin: 10mm; }
-                    body { font-family: Arial, sans-serif; color: #0f172a; margin: 0; padding: 10px; }
-                    .hdr { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; }
-                    .hdr h2 { margin: 0; font-size: 16px; text-transform: uppercase; }
-                    .hdr h3 { margin: 3px 0 0; font-size: 12px; color: #334155; text-transform: uppercase; }
-                    .meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; margin-bottom: 12px; background: #f8fafc; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; }
-                    table { width: 100%; border-collapse: collapse; font-size: 11px; }
-                    th, td { border: 1px solid #94a3b8; padding: 6px 8px; }
-                    th { background: #0f172a; color: #ffffff; text-transform: uppercase; font-size: 10px; }
-                    .tot-row td { background: #f1f5f9; font-weight: 900; font-size: 12px; border-top: 2px solid #0f172a; }
-                    .narr { margin-top: 12px; font-size: 11px; padding: 8px 10px; border: 1px dashed #94a3b8; border-radius: 6px; background: #fffbeb; }
-                    .signs { display: flex; justify-content: space-between; margin-top: 36px; font-size: 11px; font-weight: bold; text-align: center; }
-                    .signs div { width: 28%; border-top: 1px solid #475569; padding-top: 4px; }
-                </style></head><body>
-                <div class="hdr">
-                    <h2>Hubli Electricity Supply Company Ltd</h2>
-                    <h3>O &amp; M Division, HESCOM, Sirsi — Journal Voucher</h3>
-                </div>
-                <div class="meta">
-                    <span>JV No: ${vNo}</span>
-                    <span>Date: ${vDate}</span>
-                    <span>Month: ${selectedMonth || '-'} | BR No: ${selectedBRNo || '-'}</span>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width:50px;">Sl.No</th>
-                            <th style="width:110px;">Account Code</th>
-                            <th>Particulars</th>
-                            <th style="width:120px;text-align:right;">Debit (₹)</th>
-                            <th style="width:120px;text-align:right;">Credit (₹)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${bodyHtml}
-                        <tr class="tot-row">
-                            <td colspan="3" style="text-align:right;">TOTAL</td>
-                            <td style="text-align:right;">₹ ${totalD.toLocaleString('en-IN')}</td>
-                            <td style="text-align:right;">₹ ${totalC.toLocaleString('en-IN')}</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="narr"><strong>Narration:</strong> ${narr}</div>
-                <div class="signs">
-                    <div>Prepared By (Accounts)</div>
-                    <div>Checked By (AAO / AO)</div>
-                    <div>Approved By (EE / DDO)</div>
-                </div>
-                </body></html>
-            `);
-            win.document.close();
-            win.focus();
-            setTimeout(() => { win.print(); }, 250);
-        }
+function printJVSheet() {
+    const rows = collectJVRowsData();
+    if (!rows.length) { alert("Please add at least one Journal Voucher entry before printing."); return; }
+    const vNo = (document.getElementById('jvVoucherNo')?.value || 'JV-DRAFT').trim();
+    const vDate = (document.getElementById('jvVoucherDate')?.value || '-').trim();
+    const scheme = document.getElementById('jvSchemeSelect')?.value || '501';
+    const narr = (document.getElementById('jvNarration')?.value || '-').trim();
+    const totalD = rows.reduce((s, r) => s + r.debit, 0);
+    const totalC = rows.reduce((s, r) => s + r.credit, 0);
+    const win = window.open('', '_blank', 'width=1050,height=740');
+    if (!win) { window.print(); return; }
+    win.document.write(`<html><head><title>JV - ${vNo}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial,sans-serif;color:#0f172a}.hdr{text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px}.meta{display:flex;justify-content:space-between;font-size:12px;font-weight:bold;margin-bottom:12px;background:#f8fafc;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #94a3b8;padding:6px 8px}th{background:#0f172a;color:#fff;text-transform:uppercase;font-size:10px}.tot-row td{background:#f1f5f9;font-weight:900;border-top:2px solid #0f172a}.narr{margin-top:12px;font-size:11px;padding:8px 10px;border:1px dashed #94a3b8;border-radius:6px;background:#fffbeb}.signs{display:flex;justify-content:space-between;margin-top:36px;font-size:11px;font-weight:bold;text-align:center}.signs div{width:28%;border-top:1px solid #475569;padding-top:4px}</style></head><body><div class="hdr"><h2>Hubli Electricity Supply Company Ltd</h2><h3>O &amp; M Division, HESCOM, Sirsi — Journal Voucher (Scheme ${scheme})</h3></div><div class="meta"><span>JV No: ${vNo}</span><span>Date: ${vDate}</span><span>Month: ${selectedMonth || '-'} | BR No: ${selectedBRNo || '-'}</span></div><table><thead><tr><th style="width:50px">Sl.No</th><th style="width:110px">Account Code</th><th>Particulars</th><th style="width:120px;text-align:right">Debit (₹)</th><th style="width:120px;text-align:right">Credit (₹)</th></tr></thead><tbody>${rows.map(r => `<tr><td style="text-align:center">${r.slNo}</td><td>${r.accountCode}</td><td><strong>${r.particulars}</strong> <span style="color:#64748b;font-size:10px">(${r.head})</span></td><td style="text-align:right;font-weight:bold">${r.debit ? r.debit.toLocaleString('en-IN') : '-'}</td><td style="text-align:right;font-weight:bold">${r.credit ? r.credit.toLocaleString('en-IN') : '-'}</td></tr>`).join('')}<tr class="tot-row"><td colspan="3" style="text-align:right">TOTAL</td><td style="text-align:right">₹ ${totalD.toLocaleString('en-IN')}</td><td style="text-align:right">₹ ${totalC.toLocaleString('en-IN')}</td></tr></tbody></table><div class="narr"><strong>Narration:</strong> ${narr}</div><div class="signs"><div>Prepared By (Accounts)</div><div>Checked By (AAO / AO)</div><div>Approved By (EE / DDO)</div></div></body></html>`);
+    win.document.close(); win.focus(); setTimeout(() => win.print(), 250);
+}
+  
     </script>
 </body>
 </html>
